@@ -5,6 +5,7 @@
  * has to know the deploy origin or base path.
  */
 import { absolute } from '@/lib/url';
+import { jsonForScript } from '@/lib/json';
 import { profile } from '@/data/profile';
 
 export interface Props {
@@ -56,4 +57,4 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta name="twitter:image" content={imageUrl} />
 <meta name="twitter:image:alt" content={imageAlt} />
 
-{ld.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+{ld.map((data) => <script type="application/ld+json" set:html={jsonForScript(data)} />)}

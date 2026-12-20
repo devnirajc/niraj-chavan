@@ -15,6 +15,7 @@
  * in the "Component reference" list beneath, which is ordinary HTML.
  */
 import Icon from '@/components/ui/Icon.astro';
+import { jsonForScript } from '@/lib/json';
 
 interface DiagramNode {
   id: string;
@@ -276,7 +277,7 @@ const titleId = `${id}-title`;
   </details>
 
   {diagram.caption && <figcaption class="sr-only">{diagram.caption}</figcaption>}
-  <script type="application/json" data-diagram-data set:html={JSON.stringify(payload)} />
+  <script type="application/json" data-diagram-data set:html={jsonForScript(payload)} />
 </figure>
 
 <style>
