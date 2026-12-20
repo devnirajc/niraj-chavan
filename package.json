@@ -26,17 +26,21 @@
   "author": "Niraj Chavan",
   "license": "MIT",
   "dependencies": {
-    "@astrojs/mdx": "^8.1.5",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.11",
-    "fast-xml-parser": "^5.11.2",
+    "astro": "^7.5.2",
+    "fast-xml-parser": "^5.12.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0"
   }
 }
