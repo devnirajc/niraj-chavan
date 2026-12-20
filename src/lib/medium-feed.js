@@ -65,9 +65,15 @@ function firstParagraph(html, title) {
   return stripTags(html).slice(0, 220);
 }
 
-/** @param {string} url */
+/**
+ * Throws on anything but a web address: these become links on the site, so a
+ * `javascript:` URL in the feed must not get through.
+ *
+ * @param {string} url
+ */
 function cleanUrl(url) {
   const u = new URL(url);
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error(`unexpected article URL: ${url}`);
   u.search = '';
   return u.toString();
 }
