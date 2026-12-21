@@ -23,7 +23,7 @@ features:
   - Workout logging
   - An AI meal planner and workout planner that know the day's targets and what has been logged
   - Contextual tips based on the day so far, such as how much protein is left to hit
-  - Sign-in with email and password
+  - No account to create; the app opens straight to the dashboard
   - Light and dark themes
 ---
 
@@ -32,7 +32,7 @@ ShredTrack tracks what goes into a cut. Each day shows calories, protein, carbs 
 It is my own side project, which I designed and built.
 
 - **Who it's for:** someone on a cut who needs to hit calorie and protein targets every day
-- **Shape:** an installable Next.js app on Vercel, with sign-in and storage on the device
+- **Shape:** an installable Next.js app on Vercel, with no account to create and storage on the device
 - **My role:** designer and engineer
 
 ## The business problem
@@ -43,7 +43,7 @@ ShredTrack answers that question. Its tips work from what is left for the day, a
 
 ## Architecture and design
 
-ShredTrack is a Next.js application using the App Router, deployed on Vercel, with a web app manifest so it installs to a phone's home screen. Users sign in with an email and password, and the app uses IndexedDB, through Dexie, for storage on the device.
+ShredTrack is a Next.js application using the App Router, deployed on Vercel, with a web app manifest so it installs to a phone's home screen. There is no login: the first visit asks for a name, body stats and a goal to work out daily targets, and after that the app opens on the dashboard. It uses IndexedDB, through Dexie, for storage on the device.
 
 Two halves do different jobs:
 
@@ -99,14 +99,14 @@ Two halves do different jobs:
 
 ## Security
 
-- **Passwords:** hashed with bcrypt, and only the hash is kept on the device.
-- **Sessions:** the server issues a signed session cookie that page scripts can't read (HttpOnly), sent only to the same site and only over HTTPS in production. It expires after seven days, and it is checked on every AI request with a constant-time signature comparison.
-- **Abuse:** AI requests are rate-limited per client: ten a minute for text and five for the more expensive photo analysis. Creating a session is limited too, and needs a custom header, so another site can't create one cross-origin.
+- **No passwords:** the profile and logs never leave the browser they were created in, apart from what an AI request sends, so there is no account to protect. The trade-off is that anyone who can use that browser can open them, and clearing its data deletes them.
+- **Sessions:** when the app opens, the server issues a signed session cookie that page scripts can't read (HttpOnly), sent only to the same site and only over HTTPS in production. It expires after seven days, and it is checked on every AI request with a constant-time signature comparison.
+- **Abuse:** AI requests are rate-limited per client, with a tighter limit for the more expensive photo analysis, and capped per day for each client and for everyone together. The AI features can also be set to require a Google sign-in, which gives each person their own daily limit. Creating a session is limited too, and needs a custom header, so another site can't create one cross-origin.
 - **Input:** the day's summary is clamped to sensible ranges and trimmed before it goes into a prompt, and uploaded photos are checked for type and size.
 - **Fails closed:** in production, a missing session secret refuses every request instead of skipping the check.
 
 <Callout kind="tradeoff">
-The rate limiter keeps its counts in memory, so on serverless hosting each instance counts on its own and the limit is per instance, not global. That's fine for a side project, and the code says so; a shared store such as Redis would make it strict.
+The rate limiter shares its counts between serverless instances through Redis when one is connected. Without Redis, or while it can't be reached, each instance counts in its own memory, so the limits slow abuse down but aren't a strict cap.
 </Callout>
 
 ## Outcome summary
