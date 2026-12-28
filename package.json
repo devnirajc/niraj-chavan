@@ -26,11 +26,11 @@
   "author": "Niraj Chavan",
   "license": "MIT",
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
-    "fast-xml-parser": "^5.12.1",
+    "astro": "^7.5.3",
+    "fast-xml-parser": "^5.12.2",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
